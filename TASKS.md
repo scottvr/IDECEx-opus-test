@@ -36,7 +36,7 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 
 ## Rare Earth model
 
-- [ ] (factors) Add the three Rare Earth factors that the README lists and the page lacks: f_jm, f_me and f_ac. In that model each has an input, a label with a tooltip, a lock, a default, a random range and a place in the solve-for list, and counts in the result. They are hidden and have no effect in the Drake model. Tests solve for each of them.
-  Needs: results
+- [x] (factors) Add the three Rare Earth factors that the README lists and the page lacks: f_jm, f_me and f_ac. In that model each has an input, a label with a tooltip, a lock, a default, a random range and a place in the solve-for list, and counts in the result. They are hidden and have no effect in the Drake model. Tests solve for each of them.
+  Needs: results <!-- workq:wq-efb146e6 -->
 
 <!-- end of tasks -->

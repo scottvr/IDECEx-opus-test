@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function switchModel(event) {
         currentModel = event.target.value;
         const isRareEarth = currentModel === 'rare-earth';
-        rareEarthFactorsDiv.style.display = isRareEarth ? 'flex' : 'none';
+        rareEarthFactorsDiv.style.display = isRareEarth ? 'block' : 'none';
         
         // Add/remove rare earth options from "Solve For" dropdown
         rareEarthVariables.forEach(variable => {
