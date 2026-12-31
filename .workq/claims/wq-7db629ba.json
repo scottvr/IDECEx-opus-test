@@ -1,0 +1,19 @@
+{
+  "task": "wq-7db629ba",
+  "state": "claimed",
+  "heading": [
+    "Foundation"
+  ],
+  "text": "(tests) Add automated tests and a short `AGENTS.md`. The equation solving, input ranges and random values can be imported without a browser, and the page uses that same code and behaves as before. `node --test` passes from the root of the repo with no packages to install and no build step. The tests solve for every variable in both models and cover division by zero. `AGENTS.md` says how to serve the page and run the tests, and that the project has no dependencies to install and no build step. Needs: base",
+  "base": "f41bf4e21829bbc4088a79d234ed9c8513a5d68e",
+  "worker": "idecex-2",
+  "attempt": "at-1b4c4866",
+  "branch": "workq/wq-7db629ba/at-1b4c4866",
+  "expires_at": "2026-12-31T14:58:29Z",
+  "deadline": "2026-12-31T17:58:29Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.3.0+4c08bf9",
+  "version_attempt": "at-1b4c4866"
+}
