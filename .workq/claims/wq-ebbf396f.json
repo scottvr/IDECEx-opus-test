@@ -1,0 +1,19 @@
+{
+  "task": "wq-ebbf396f",
+  "state": "claimed",
+  "heading": [
+    "Calculator"
+  ],
+  "text": "(random) Randomize never produces a value that the page or browser complains about (issue #1). Every random value lies within the range that validation accepts and fits its field's `step`. A value that the app calculated, or that a user typed within the accepted range, gives no browser hint about the nearest valid value either, and the arrows still move each field by a sensible amount. Randomize also works when solving for a variable other than N, where it now throws a TypeError because N has no random range. Tests cover the random values for every variable, and randomizing while solving for something other than N. Needs: tests",
+  "base": "a8277c05079af80a630b50d3562bcca47f042928",
+  "worker": "idecex-3",
+  "attempt": "at-00ed33ec",
+  "branch": "workq/wq-ebbf396f/at-00ed33ec",
+  "expires_at": "2026-12-31T15:06:26Z",
+  "deadline": "2026-12-31T18:06:26Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.3.0+4c08bf9",
+  "version_attempt": "at-00ed33ec"
+}
