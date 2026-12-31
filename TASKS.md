@@ -26,8 +26,8 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 - [x] (random) Randomize never produces a value that the page or browser complains about (issue #1). Every random value lies within the range that validation accepts and fits its field's `step`. A value that the app calculated, or that a user typed within the accepted range, gives no browser hint about the nearest valid value either, and the arrows still move each field by a sensible amount. Randomize also works when solving for a variable other than N, where it now throws a TypeError because N has no random range. Tests cover the random values for every variable, and randomizing while solving for something other than N.
   Needs: tests <!-- workq:wq-ebbf396f -->
 
-- [ ] (results) Show solved values honestly. Solving for a fraction can give a result above 1, which is now shown as if it were fine: the page says plainly that no valid value of that variable gives the chosen N, and the message goes away once the result is valid again. A small result that is not zero is never shown as 0.0000. Tests cover an impossible fraction and a very small result.
-  Needs: random
+- [x] (results) Show solved values honestly. Solving for a fraction can give a result above 1, which is now shown as if it were fine: the page says plainly that no valid value of that variable gives the chosen N, and the message goes away once the result is valid again. A small result that is not zero is never shown as 0.0000. Tests cover an impossible fraction and a very small result.
+  Needs: random <!-- workq:wq-58cb21a2 -->
 
 - [x] (traces) Let people go on after five traces. At the limit, the page says to clear a trace to start a new one, but clearing only empties the trace, so a new one still cannot be started. After following what the page says at the limit, a user can start a new trace, the selector lists exactly the traces that exist, each with a distinct name, and the charts show the selected one. Tests cover reaching the limit and getting past it.
   Needs: tests <!-- workq:wq-6afe9fac -->

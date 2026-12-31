@@ -5,6 +5,8 @@ import {
     allVariables,
     defaults,
     drakeVariables,
+    explainResult,
+    formatResult,
     getActiveVariables,
     inputRanges,
     inputSteps,
@@ -105,6 +107,40 @@ test("every variable has the step of its field on the page, and no min to count 
         assert.doesNotMatch(field, / min=/, variable);
     }
 });
+
+test("results have at least four decimals, and more if a small one needs them", () => {
+    for (const [result, text] of [
+        [0, "0.0000"], [0.02, "0.0200"], [1000, "1000.0000"], [1.23456, "1.2346"],
+        [0.0002, "0.0002"], [0.00123456, "0.0012346"], [0.00005, "0.00005"],
+        [0.00001234567, "0.000012346"], [1.234567e-10, "1.2346e-10"], [5e-324, "5e-324"]
+    ]) {
+        assert.equal(formatResult(result), text);
+    }
+});
+
+test("a small result still gives the chosen N when it is solved back", () => {
+    const n = formatResult(solveEquation("drake", "N", { ...defaults, f_p: 1, f_i: 0.000123 }));
+    const f_p = solveEquation("drake", "f_p", { ...defaults, f_i: 0.000123, N: Number(n) });
+    assertClose(f_p, 1);
+    assert.equal(explainResult("f_p", f_p, Number(n)), "");
+});
+
+for (const variable of allVariables.filter(v => v !== "N")) {
+    test(`a result for ${variable} is explained only if it is not a valid value`, () => {
+        const isFraction = variable.startsWith("f_");
+        for (const valid of [0, 1e-10, 0.5, 1, 1 + Number.EPSILON]) {
+            assert.equal(explainResult(variable, valid, 1), "", String(valid));
+        }
+        for (const large of [1.0001, 2, 1e6]) {
+            const message = explainResult(variable, large, 1);
+            assert.equal(message.startsWith(`No valid value of ${variable} gives the chosen N.`),
+                isFraction, String(large));
+            assert.equal(message === "", !isFraction, String(large));
+        }
+        assert.match(explainResult(variable, null, 1), /^No value of .* gives the chosen N/);
+        assert.match(explainResult(variable, null, 0), /^Any value of .* gives N = 0/);
+    });
+}
 
 test("every variable has a random range", () => {
     assert.deepEqual(Object.keys(randomRanges).sort(), [...allVariables].sort());

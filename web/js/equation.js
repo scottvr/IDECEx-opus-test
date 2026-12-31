@@ -56,6 +56,31 @@ export function solveEquation(model, solveFor, values) {
     return product === 0 ? null : values.N / product;
 }
 
+// A solved value as text for its input: at least four decimals, or five
+// significant digits if a value below 1 needs more, so that only 0 looks like 0.
+export function formatResult(result) {
+    const fixed = result.toFixed(4);
+    const precise = Number(result.toPrecision(5));
+    return Math.abs(result) >= 1 || Number(fixed) === precise ? fixed : String(precise);
+}
+
+// Says why the result of solveEquation is not a valid value of the variable, or
+// returns "" if it is. It judges the value as shown, so that rounding errors far
+// too small to see do not make a fraction of 1 impossible.
+export function explainResult(variable, result, n) {
+    if (result === null) {
+        return n === 0
+            ? `Any value of ${variable} gives N = 0, because another factor is 0.`
+            : `No value of ${variable} gives the chosen N, because another factor is 0.`;
+    }
+    if (isInRange(variable, Number(formatResult(result)))) {
+        return "";
+    }
+    const [min, max] = inputRanges[variable];
+    return `No valid value of ${variable} gives the chosen N. ` +
+        `It would have to be ${formatResult(result)}, but it must be between ${min} and ${max}.`;
+}
+
 // A random value for a variable's input, as text. It is a whole number of the
 // input's steps, and every such value in the random range is equally likely.
 // `random` returns a number from 0 up to but not including 1, like Math.random.

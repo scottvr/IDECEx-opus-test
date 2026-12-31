@@ -13,6 +13,8 @@ import {
     getActiveVariables,
     isInRange,
     solveEquation,
+    formatResult,
+    explainResult,
     randomValues
 } from './equation.js';
 import { TraceList } from './traces.js';
@@ -36,6 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    const resultMessage = document.getElementById("result-message");
     const solveForSelect = document.getElementById("solve-for-select");
     const traceSelect = document.getElementById('trace-select');
     const deleteTraceButton = document.getElementById('delete-trace-button');
@@ -108,6 +111,8 @@ document.addEventListener("DOMContentLoaded", function () {
             locks[currentSolveFor].checked = false;
         }
 
+        // It was about the previous variable, and calculate() may find invalid inputs
+        resultMessage.textContent = "";
         calculate();
     }
 
@@ -138,11 +143,11 @@ document.addEventListener("DOMContentLoaded", function () {
     
         if (isValid) {
             let result = solveEquation(currentModel, currentSolveFor, values);
+            resultMessage.textContent = explainResult(currentSolveFor, result, values.N);
             if (result === null) {
-                showMessage("Calculation error: Cannot divide by zero. Adjust non-zero inputs.", true);
                 result = 0;
             }
-            inputs[currentSolveFor].value = result.toFixed(4);
+            inputs[currentSolveFor].value = formatResult(result);
             
             const calculationResult = {};
             activeVariables.forEach(v => {
