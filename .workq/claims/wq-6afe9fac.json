@@ -1,0 +1,19 @@
+{
+  "task": "wq-6afe9fac",
+  "state": "claimed",
+  "heading": [
+    "Calculator"
+  ],
+  "text": "(traces) Let people go on after five traces. At the limit, the page says to clear a trace to start a new one, but clearing only empties the trace, so a new one still cannot be started. After following what the page says at the limit, a user can start a new trace, the selector lists exactly the traces that exist, each with a distinct name, and the charts show the selected one. Tests cover reaching the limit and getting past it. Needs: tests",
+  "base": "a8277c05079af80a630b50d3562bcca47f042928",
+  "worker": "idecex-4",
+  "attempt": "at-ef124058",
+  "branch": "workq/wq-6afe9fac/at-ef124058",
+  "expires_at": "2026-12-31T15:06:37Z",
+  "deadline": "2026-12-31T18:06:37Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.3.0+4c08bf9",
+  "version_attempt": "at-ef124058"
+}
