@@ -1,0 +1,19 @@
+{
+  "task": "wq-f3a011ef",
+  "state": "claimed",
+  "heading": [
+    "Calculator"
+  ],
+  "text": "(charts) Label the distribution chart truthfully. With only one calculation, or several with the same N, its legend now says \"undefined\"; the legend and the axis titles are always meaningful text. It shows how many calculations fall in each range of N, but its axis says \"Probability\": the axis says what is shown. Its N labels are short and readable, never like 0.020000000000000004. Chart.js is loaded from the same CDN at the exact version that the page gets today, so that a new release cannot break the page. Tests cover the chart's data for one calculation, several equal ones and several different ones.",
+  "base": "5b478fe6e33d31894ffd81f90816d8ddca1dcf60",
+  "worker": "idecex-6",
+  "attempt": "at-8409ee6c",
+  "branch": "workq/wq-f3a011ef/at-8409ee6c",
+  "expires_at": "2026-12-31T15:12:41Z",
+  "deadline": "2026-12-31T18:12:41Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.3.0+4c08bf9",
+  "version_attempt": "at-8409ee6c"
+}
