@@ -18,8 +18,8 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 
 - [x] (base) Make the calculator on `main` work, by bringing in the `rare-earth` branch. Today `web/index.html` on `main` fails on load with "Cannot use import statement outside a module" and never calculates N. Merge `origin/rare-earth`, and where the two conflict in `web/js/calc.js`, keep the behavior of `rare-earth`. It has to be a real merge commit, so that `git merge-base --is-ancestor origin/rare-earth HEAD` succeeds on the result branch, and the `rare-earth` branch itself does not change. Leave the README and the workq files as they are on `main`. Served over local HTTP, the page loads without console errors, shows N = 0.0200 for the defaults, draws the four charts, and switches between the Drake and Rare Earth models. <!-- workq:wq-feca6eb8 -->
 
-- [ ] (tests) Add automated tests and a short `AGENTS.md`. The equation solving, input ranges and random values can be imported without a browser, and the page uses that same code and behaves as before. `node --test` passes from the root of the repo with no packages to install and no build step. The tests solve for every variable in both models and cover division by zero. `AGENTS.md` says how to serve the page and run the tests, and that the project has no dependencies to install and no build step.
-  Needs: base
+- [x] (tests) Add automated tests and a short `AGENTS.md`. The equation solving, input ranges and random values can be imported without a browser, and the page uses that same code and behaves as before. `node --test` passes from the root of the repo with no packages to install and no build step. The tests solve for every variable in both models and cover division by zero. `AGENTS.md` says how to serve the page and run the tests, and that the project has no dependencies to install and no build step.
+  Needs: base <!-- workq:wq-7db629ba -->
 
 ## Calculator
 
