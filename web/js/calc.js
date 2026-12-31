@@ -5,12 +5,18 @@ import {
     createOrUpdateGalaxyDensityHeatmap,
     clearAllCharts
 } from './visualizations.js';
+import {
+    allVariables,
+    rareEarthVariables,
+    defaults,
+    inputRanges,
+    getActiveVariables,
+    isInRange,
+    solveEquation,
+    randomValue
+} from './equation.js';
 
 document.addEventListener("DOMContentLoaded", function () {
-    const drakeVariables = ["R_star", "f_p", "n_e", "f_l", "f_i", "f_c", "L", "N"];
-    const rareEarthVariables = ["f_g", "f_pm"];
-    let allVariables = [...drakeVariables, ...rareEarthVariables];
-
     const inputs = {};
     const locks = {};
     const divs = {};
@@ -107,13 +113,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function validateInput(variable, value) {
-        const ranges = {
-            R_star: [0, Infinity], f_p: [0, 1], n_e: [0, Infinity],
-            f_l: [0, 1], f_i: [0, 1], f_c: [0, 1], L: [0, Infinity],
-            N: [0, Infinity], f_g: [0, 1], f_pm: [0, 1]
-        };
-        const [min, max] = ranges[variable];
-        const valid = value >= min && value <= max;
+        const [min, max] = inputRanges[variable];
+        const valid = isInRange(variable, value);
         if (!valid) {
              showMessage(`Invalid input for ${variable}. Must be between ${min} and ${max}.`, true);
         }
@@ -123,7 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function calculate() {
         const values = {};
         let isValid = true;
-        const activeVariables = getActiveVariables();
+        const activeVariables = getActiveVariables(currentModel);
 
         activeVariables.forEach(variable => {
             if (variable !== currentSolveFor) {
@@ -137,7 +138,11 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     
         if (isValid) {
-            const result = solveEquation(currentSolveFor, values);
+            let result = solveEquation(currentModel, currentSolveFor, values);
+            if (result === null) {
+                showMessage("Calculation error: Cannot divide by zero. Adjust non-zero inputs.", true);
+                result = 0;
+            }
             inputs[currentSolveFor].value = result.toFixed(4);
             
             const calculationResult = {};
@@ -151,27 +156,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
     
-    function solveEquation(solveFor, values) {
-        const N_value = (solveFor === "N") ? 1 : parseFloat(inputs.N.value);
-        let product = 1;
-        
-        getActiveVariables().forEach(v => {
-            if (v !== 'N' && v !== solveFor) {
-                product *= values[v];
-            }
-        });
-
-        if (solveFor === "N") {
-            return product;
-        } else {
-            if (product === 0) {
-                showMessage("Calculation error: Cannot divide by zero. Adjust non-zero inputs.", true);
-                return 0;
-            }
-            return N_value / product;
-        }
-    }
-
     function addCalculationToCurrentTrace(calculationResult) {
         const currentTrace = calculationHistory.traces[calculationHistory.currentTraceIndex];
         if(currentTrace) {
@@ -179,18 +163,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    function getActiveVariables() {
-        let active = [...drakeVariables];
-        if (currentModel === 'rare-earth') {
-            active.push(...rareEarthVariables);
-        }
-        return active;
-    }
-
     function resetToDefaults() {
-        const defaults = {
-            R_star: 1, f_p: 0.2, n_e: 1, f_l: 0.1, f_i: 0.01, f_c: 0.1, L: 1000, f_g: 0.1, f_pm: 0.1
-        };
         allVariables.forEach(v => {
             if (inputs[v]) {
                 inputs[v].value = defaults[v] || 0;
@@ -209,15 +182,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function randomizeUnlocked() {
-        const ranges = {
-            R_star: [1, 10], f_p: [0.1, 1], n_e: [0.1, 5], f_l: [0.01, 1],
-            f_i: [0.01, 1], f_c: [0.01, 1], L: [100, 10000], f_g: [0.05, 0.2], f_pm: [0.05, 0.2]
-        };
-
-        getActiveVariables().forEach(variable => {
+        getActiveVariables(currentModel).forEach(variable => {
             if (variable !== currentSolveFor && !locks[variable].checked) {
-                const [min, max] = ranges[variable];
-                inputs[variable].value = (Math.random() * (max - min) + min).toFixed(4);
+                inputs[variable].value = randomValue(variable);
             }
         });
         calculate();
@@ -292,7 +259,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Data processing functions for visualizations
     function processDataForBarChart(trace) {
         const latestResult = trace.calculations[trace.calculations.length - 1];
-        const activeVariables = getActiveVariables();
+        const activeVariables = getActiveVariables(currentModel);
         const labels = activeVariables.filter(key => key !== 'timestamp' && latestResult.hasOwnProperty(key));
         const values = labels.map(key => latestResult[key]);
         return { labels, values };
