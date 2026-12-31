@@ -13,7 +13,7 @@ import {
     getActiveVariables,
     isInRange,
     solveEquation,
-    randomValue
+    randomValues
 } from './equation.js';
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -154,6 +154,16 @@ document.addEventListener("DOMContentLoaded", function () {
             addCalculationToCurrentTrace(calculationResult);
             updateVisualizations();
         }
+        allVariables.forEach(countStepsFromValue);
+    }
+
+    // Browsers count an input's steps from its value attribute, and hint at the
+    // nearest valid values when the current value is not a whole number of steps
+    // away. Counting from the current value makes every number fit, and the arrows
+    // move it by exactly one step. This only works without a min attribute, which
+    // browsers would count from instead.
+    function countStepsFromValue(variable) {
+        inputs[variable].defaultValue = inputs[variable].value;
     }
     
     function addCalculationToCurrentTrace(calculationResult) {
@@ -182,10 +192,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function randomizeUnlocked() {
-        getActiveVariables(currentModel).forEach(variable => {
-            if (variable !== currentSolveFor && !locks[variable].checked) {
-                inputs[variable].value = randomValue(variable);
-            }
+        const locked = allVariables.filter(variable => locks[variable].checked);
+        const values = randomValues(currentModel, currentSolveFor, locked);
+        Object.entries(values).forEach(([variable, value]) => {
+            inputs[variable].value = value;
         });
         calculate();
     }
