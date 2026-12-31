@@ -139,6 +139,26 @@ button:disabled {
     opacity: 0;
 }
 
+/* Room for small results such as 0.0000012346 */
+.variable-group.result input[type="number"] {
+    width: 120px;
+}
+
+#result-message {
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+/* Hidden this way, and not with display, so that screen readers announce changes */
+#result-message:empty {
+    margin: 0;
+    padding: 0;
+}
+
 .operator {
     margin: 0 5px;
     font-weight: bold;
