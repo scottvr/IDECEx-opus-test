@@ -16,10 +16,18 @@ export const inputRanges = {
     N: [0, Infinity], f_g: [0, 1], f_pm: [0, 1]
 };
 
-// The values Randomize picks from, as [min, max].
+// How far the arrows move each input: the `step` of its field in index.html.
+export const inputSteps = {
+    R_star: 0.1, f_p: 0.01, n_e: 0.1, f_l: 0.01, f_i: 0.001, f_c: 0.01, L: 100,
+    N: 1, f_g: 0.01, f_pm: 0.01
+};
+
+// The values Randomize picks from, as [min, max], both a whole number of steps.
+// N stays small, because a large N would need fractions above 1.
 export const randomRanges = {
     R_star: [1, 10], f_p: [0.1, 1], n_e: [0.1, 5], f_l: [0.01, 1],
-    f_i: [0.01, 1], f_c: [0.01, 1], L: [100, 10000], f_g: [0.05, 0.2], f_pm: [0.05, 0.2]
+    f_i: [0.01, 1], f_c: [0.01, 1], L: [100, 10000],
+    N: [1, 100], f_g: [0.05, 0.2], f_pm: [0.05, 0.2]
 };
 
 // The variables that count in a model, "drake" or "rare-earth".
@@ -48,9 +56,20 @@ export function solveEquation(model, solveFor, values) {
     return product === 0 ? null : values.N / product;
 }
 
-// A random value for a variable's input, as text with four decimals.
+// A random value for a variable's input, as text. It is a whole number of the
+// input's steps, and every such value in the random range is equally likely.
 // `random` returns a number from 0 up to but not including 1, like Math.random.
 export function randomValue(variable, random = Math.random) {
     const [min, max] = randomRanges[variable];
-    return (random() * (max - min) + min).toFixed(4);
+    const step = inputSteps[variable];
+    const choices = Math.round((max - min) / step) + 1;
+    const decimals = (String(step).split(".")[1] ?? "").length;
+    return (min + Math.floor(random() * choices) * step).toFixed(decimals);
+}
+
+// Random values for every variable of the model that is neither solved for nor
+// in the list of locked ones, as an object of texts.
+export function randomValues(model, solveFor, locked = [], random = Math.random) {
+    const variables = getActiveVariables(model).filter(v => v !== solveFor && !locked.includes(v));
+    return Object.fromEntries(variables.map(v => [v, randomValue(v, random)]));
 }

@@ -1,14 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
     allVariables,
     defaults,
     drakeVariables,
     getActiveVariables,
     inputRanges,
+    inputSteps,
     isInRange,
     randomRanges,
     randomValue,
+    randomValues,
     rareEarthVariables,
     solveEquation
 } from "../web/js/equation.js";
@@ -93,20 +96,59 @@ test("every default is in its input range", () => {
     }
 });
 
-for (const variable of Object.keys(randomRanges)) {
-    test(`random values for ${variable} span its random range and are accepted`, () => {
+test("every variable has the step of its field on the page, and no min to count steps from", () => {
+    const page = readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+    assert.deepEqual(Object.keys(inputSteps).sort(), [...allVariables].sort());
+    for (const variable of allVariables) {
+        const field = page.match(new RegExp(`<input [^>]*id="${variable}_input"[^>]*>`))[0];
+        assert.equal(Number(field.match(/ step="([^"]*)"/)?.[1]), inputSteps[variable], variable);
+        assert.doesNotMatch(field, / min=/, variable);
+    }
+});
+
+test("every variable has a random range", () => {
+    assert.deepEqual(Object.keys(randomRanges).sort(), [...allVariables].sort());
+});
+
+for (const variable of allVariables) {
+    test(`random values for ${variable} span its random range, are accepted and fit its step`, () => {
         const [min, max] = randomRanges[variable];
-        assert.equal(randomValue(variable, () => 0), min.toFixed(4));
-        assert.equal(randomValue(variable, () => 0.5), ((min + max) / 2).toFixed(4));
-        for (const random of [0, 0.25, 0.5, 0.75, 1 - Number.EPSILON]) {
-            const value = Number(randomValue(variable, () => random));
-            assert.ok(value >= min && value <= max, `${value}`);
-            assert.ok(isInRange(variable, value), `${value}`);
+        assert.equal(Number(randomValue(variable, () => 0)), min);
+        assert.equal(Number(randomValue(variable, () => 1 - Number.EPSILON)), max);
+        for (let i = 0; i < 1000; i++) {
+            const text = randomValue(variable, () => i / 1000);
+            const value = Number(text);
+            assert.ok(value >= min && value <= max, text);
+            assert.ok(isInRange(variable, value), text);
+            const steps = value / inputSteps[variable];
+            assert.ok(Math.abs(steps - Math.round(steps)) < 1e-6, text);
         }
     });
 }
 
+for (const model of ["drake", "rare-earth"]) {
+    for (const solveFor of getActiveVariables(model)) {
+        test(`${model}: randomizing while solving for ${solveFor} sets all the others`, () => {
+            const texts = randomValues(model, solveFor);
+            assert.deepEqual(Object.keys(texts).sort(),
+                getActiveVariables(model).filter(v => v !== solveFor).sort());
+            const values = {};
+            for (const [variable, text] of Object.entries(texts)) {
+                values[variable] = Number(text);
+                assert.ok(isInRange(variable, values[variable]), `${variable} ${text}`);
+            }
+            assert.ok(solveEquation(model, solveFor, values) > 0);
+        });
+    }
+}
+
+test("randomizing leaves locked variables alone", () => {
+    assert.deepEqual(Object.keys(randomValues("drake", "L", ["N", "f_p", "f_g"])),
+        ["R_star", "n_e", "f_l", "f_i", "f_c"]);
+});
+
 test("random values use Math.random unless told otherwise", t => {
     t.mock.method(Math, "random", () => 0);
-    assert.equal(randomValue("L"), "100.0000");
+    assert.equal(randomValue("L"), "100");
+    assert.equal(randomValues("drake", "N").f_i, "0.010");
 });
