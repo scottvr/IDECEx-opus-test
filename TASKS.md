@@ -32,6 +32,8 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 - [x] (traces) Let people go on after five traces. At the limit, the page says to clear a trace to start a new one, but clearing only empties the trace, so a new one still cannot be started. After following what the page says at the limit, a user can start a new trace, the selector lists exactly the traces that exist, each with a distinct name, and the charts show the selected one. Tests cover reaching the limit and getting past it.
   Needs: tests <!-- workq:wq-6afe9fac -->
 
+- [ ] (charts) Label the distribution chart truthfully. With only one calculation, or several with the same N, its legend now says "undefined"; the legend and the axis titles are always meaningful text. It shows how many calculations fall in each range of N, but its axis says "Probability": the axis says what is shown. Its N labels are short and readable, never like 0.020000000000000004. Chart.js is loaded from the same CDN at the exact version that the page gets today, so that a new release cannot break the page. Tests cover the chart's data for one calculation, several equal ones and several different ones.
+
 ## Rare Earth model
 
 - [ ] (factors) Add the three Rare Earth factors that the README lists and the page lacks: f_jm, f_me and f_ac. In that model each has an input, a label with a tooltip, a lock, a default, a random range and a place in the solve-for list, and counts in the result. They are hidden and have no effect in the Drake model. Tests solve for each of them.
