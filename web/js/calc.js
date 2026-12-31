@@ -15,6 +15,7 @@ import {
     solveEquation,
     randomValue
 } from './equation.js';
+import { TraceList } from './traces.js';
 
 document.addEventListener("DOMContentLoaded", function () {
     const inputs = {};
@@ -37,6 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const solveForSelect = document.getElementById("solve-for-select");
     const traceSelect = document.getElementById('trace-select');
+    const deleteTraceButton = document.getElementById('delete-trace-button');
     const modelSwitches = document.querySelectorAll('input[name="equation-model"]');
     const rareEarthFactorsDiv = document.querySelector('.rare-earth-factors');
 
@@ -46,14 +48,11 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById('randomize-button').addEventListener('click', randomizeUnlocked);
     document.getElementById('new-trace-button').addEventListener('click', startNewTrace);
     document.getElementById('clear-trace-button').addEventListener('click', clearCurrentTrace);
+    deleteTraceButton.addEventListener('click', deleteCurrentTrace);
     traceSelect.addEventListener('change', (e) => switchTrace(parseInt(e.target.value)));
     modelSwitches.forEach(radio => radio.addEventListener('change', switchModel));
 
-    let calculationHistory = {
-       traces: [],
-       currentTraceIndex: 0
-    };
-    const maxTraces = 5;
+    const traceList = new TraceList();
 
     function initializeApp() {
         startNewTrace(); 
@@ -157,7 +156,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     
     function addCalculationToCurrentTrace(calculationResult) {
-        const currentTrace = calculationHistory.traces[calculationHistory.currentTraceIndex];
+        const currentTrace = traceList.current;
         if(currentTrace) {
             currentTrace.calculations.push(calculationResult);
         }
@@ -191,24 +190,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     
     function startNewTrace() {
-        if (calculationHistory.traces.length >= maxTraces) {
-            showMessage("Maximum number of traces reached. Clear a trace to start a new one.", true);
+        if (!traceList.start()) {
+            showMessage("Maximum number of traces reached. Delete a trace to start a new one.", true);
             return;
         }
-        const newTraceId = calculationHistory.traces.length + 1;
-        calculationHistory.traces.push({
-            id: newTraceId,
-            name: `Trace ${newTraceId}`,
-            calculations: []
-        });
-        calculationHistory.currentTraceIndex = calculationHistory.traces.length - 1;
         updateTraceSelector();
         clearAllCharts();
         calculate();
     }
     
     function clearCurrentTrace() {
-        const currentTrace = calculationHistory.traces[calculationHistory.currentTraceIndex];
+        const currentTrace = traceList.current;
         if(currentTrace) {
             currentTrace.calculations = [];
             clearAllCharts();
@@ -217,9 +209,16 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
     
+    function deleteCurrentTrace() {
+        if (traceList.deleteCurrent()) {
+            updateTraceSelector();
+            clearAllCharts();
+            updateVisualizations();
+        }
+    }
+    
     function switchTrace(index) {
-        if (index >= 0 && index < calculationHistory.traces.length) {
-            calculationHistory.currentTraceIndex = index;
+        if (traceList.select(index)) {
             clearAllCharts();
             updateVisualizations();
         }
@@ -227,17 +226,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updateTraceSelector() {
         traceSelect.innerHTML = '';
-        calculationHistory.traces.forEach((trace, index) => {
+        traceList.traces.forEach((trace, index) => {
             const option = document.createElement('option');
             option.value = index;
             option.textContent = trace.name;
             traceSelect.appendChild(option);
         });
-        traceSelect.value = calculationHistory.currentTraceIndex;
+        traceSelect.value = traceList.currentIndex;
+        deleteTraceButton.disabled = traceList.traces.length <= 1;
     }
     
     function updateVisualizations() {
-        const currentTrace = calculationHistory.traces[calculationHistory.currentTraceIndex];
+        const currentTrace = traceList.current;
         if (!currentTrace || currentTrace.calculations.length === 0) {
             clearAllCharts();
             return;
