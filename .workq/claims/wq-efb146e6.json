@@ -1,6 +1,6 @@
 {
   "task": "wq-efb146e6",
-  "state": "claimed",
+  "state": "submitted",
   "heading": [
     "Rare Earth model"
   ],
@@ -11,7 +11,7 @@
   "branch": "workq/wq-efb146e6/at-9b939e7d",
   "expires_at": "2026-12-31T15:19:26Z",
   "deadline": "2026-12-31T18:19:26Z",
-  "pr": null,
+  "pr": 10,
   "reason": null,
   "target": "main",
   "worker_version": "0.3.0+4c08bf9",
