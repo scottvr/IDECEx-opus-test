@@ -75,8 +75,15 @@ export function createOrUpdateProbabilityDistributionCurve(data) {
         options: {
             responsive: true,
             scales: {
-                x: { title: { display: true, text: data.xLabel } },
-                y: { title: { display: true, text: 'Probability' } }
+                x: {
+                    title: { display: true, text: data.xLabel },
+                    offset: data.xValues.length === 1 // Keeps a lone point off the axis
+                },
+                y: {
+                    title: { display: true, text: data.yLabel },
+                    beginAtZero: true,
+                    ticks: { precision: 0 } // Whole numbers, because these are counts
+                }
             }
         }
     });

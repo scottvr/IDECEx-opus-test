@@ -16,6 +16,7 @@ import {
     randomValues
 } from './equation.js';
 import { TraceList } from './traces.js';
+import { distributionData } from './distribution.js';
 
 document.addEventListener("DOMContentLoaded", function () {
     const inputs = {};
@@ -285,29 +286,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function processDataForDistributionCurve(trace) {
-        const nValues = trace.calculations.map(calc => calc.N).filter(n => n !== undefined);
-        if (nValues.length < 2) return { xValues: [], yValues: [] };
-
-        const min = Math.min(...nValues);
-        const max = Math.max(...nValues);
-        const range = max - min;
-        if (range === 0) return { xValues: [min], yValues: [nValues.length] };
-
-        const bucketCount = 10;
-        const bucketSize = range / bucketCount;
-        const distribution = Array(bucketCount).fill(0);
-        nValues.forEach(n => {
-            let bucketIndex = Math.floor((n - min) / bucketSize);
-            if (bucketIndex === bucketCount) bucketIndex--; // Include max value in last bucket
-            distribution[bucketIndex]++;
-        });
-
-        return {
-            xValues: Array(bucketCount).fill(0).map((_, i) => (min + (i + 0.5) * bucketSize).toPrecision(3)),
-            yValues: distribution,
-            label: 'Distribution of N',
-            xLabel: 'N (Number of detectable civilizations)'
-        };
+        return distributionData(trace.calculations.map(calc => calc.N));
     }
 
     function processDataForHeatmap(trace) {
