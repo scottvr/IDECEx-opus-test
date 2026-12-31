@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { allVariables, defaults, rareEarthVariables } from "../web/js/equation.js";
 import { maxTraces } from "../web/js/traces.js";
 
 // Just enough of a browser to run calc.js. Elements exist only if index.html has
@@ -25,6 +26,13 @@ async function loadPage() {
     };
     for (const [, id] of html.matchAll(/\bid="([^"]+)"/g)) elements[id] = makeElement();
     elements["solve-for-select"].value = "N";
+    const options = {};
+    for (const [, value, disabled] of html.matchAll(/<option value="([^"]+)"( disabled)?>/g)) {
+        options[value] = { disabled: Boolean(disabled) };
+    }
+    elements["solve-for-select"].querySelector = selector => options[selector.match(/value="([^"]+)"/)[1]];
+    const modelSwitch = makeElement();
+    const rareEarthFactors = makeElement();
 
     const drawn = {};
     globalThis.Chart = class {
@@ -39,13 +47,13 @@ async function loadPage() {
     globalThis.document = {
         addEventListener: (_, listener) => { ready = listener; },
         getElementById: id => elements[id] ?? null,
-        querySelector: makeElement,
-        querySelectorAll: () => [],
+        querySelector: () => rareEarthFactors,
+        querySelectorAll: () => [modelSwitch],
         createElement: makeElement
     };
     await import(`../web/js/calc.js?load=${++loads}`);
     ready();
-    return { elements, drawn };
+    return { elements, drawn, options, modelSwitch, rareEarthFactors };
 }
 
 test("on the page, following the message at the limit allows a new trace", async t => {
@@ -100,8 +108,13 @@ test("on the page, following the message at the limit allows a new trace", async
 // Loads the page and returns functions that act on it as a user would.
 async function openCalculator(t) {
     t.mock.timers.enable({ apis: ["setTimeout"] });
-    const { elements } = await loadPage();
+    const { elements, drawn, options, modelSwitch, rareEarthFactors } = await loadPage();
     return {
+        drawn, options, rareEarthFactors,
+        useModel(model) {
+            modelSwitch.value = model;
+            modelSwitch.fire("change");
+        },
         set(variable, value) {
             elements[`${variable}_input`].value = value;
             elements[`${variable}_input`].fire("input");
@@ -163,3 +176,48 @@ test("on the page, a very small result is not shown as 0", async t => {
     page.set("f_i", "0");
     assert.equal(page.shown("N"), "0.0000");
 });
+
+test("every variable has a label with a tooltip, its default, a lock and a solve-for option", () => {
+    const html = readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+    const hidden = html.slice(html.indexOf('<div class="rare-earth-factors" style="display: none;">'),
+        html.indexOf('id="N_div"'));
+    for (const variable of allVariables) {
+        const isRareEarth = rareEarthVariables.includes(variable);
+        assert.match(html, new RegExp(`<label for="${variable}_input" title="[^"]+">`), variable);
+        assert.match(html, new RegExp(`<input type="checkbox" id="${variable}_lock"`), variable);
+        assert.match(html, new RegExp(`<option value="${variable}"${isRareEarth ? " disabled" : ""}>`), variable);
+        assert.equal(hidden.includes(`id="${variable}_input"`), isRareEarth, variable);
+        if (variable !== "N") {
+            const field = html.match(new RegExp(`<input [^>]*id="${variable}_input"[^>]*>`))[0];
+            assert.equal(Number(field.match(/ value="([^"]*)"/)[1]), defaults[variable], variable);
+        }
+    }
+});
+
+for (const variable of rareEarthVariables) {
+    test(`on the page, ${variable} counts only in the Rare Earth model`, async t => {
+        const page = await openCalculator(t);
+        page.set(variable, "0.5");
+        assert.equal(page.shown("N"), "0.0200");
+
+        page.useModel("rare-earth");
+        assert.equal(page.rareEarthFactors.style.display, "block");
+        assert.equal(page.options[variable].disabled, false);
+        assert.ok(page.drawn.bar.labels.includes(variable));
+        assert.equal(page.shown("N"), "0.000001");
+
+        page.solveFor(variable);
+        assert.equal(page.shown(variable), "0.5000");
+        page.set("N", "0.0000004");
+        assert.equal(page.shown(variable), "0.2000");
+        page.set("N", "0.00001");
+        assert.match(page.message(), new RegExp(`No valid value of ${variable} gives the chosen N`));
+
+        page.useModel("drake");
+        assert.equal(page.rareEarthFactors.style.display, "none");
+        assert.equal(page.options[variable].disabled, true);
+        assert.equal(page.shown("N"), "0.0200");
+        assert.equal(page.message(), "");
+        assert.ok(!page.drawn.bar.labels.includes(variable));
+    });
+}

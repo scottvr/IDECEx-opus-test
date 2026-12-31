@@ -2,24 +2,26 @@
 // so the page and the tests share this code.
 
 export const drakeVariables = ["R_star", "f_p", "n_e", "f_l", "f_i", "f_c", "L", "N"];
-export const rareEarthVariables = ["f_g", "f_pm"];
+export const rareEarthVariables = ["f_g", "f_pm", "f_jm", "f_me", "f_ac"];
 export const allVariables = [...drakeVariables, ...rareEarthVariables];
 
 export const defaults = {
-    R_star: 1, f_p: 0.2, n_e: 1, f_l: 0.1, f_i: 0.01, f_c: 0.1, L: 1000, f_g: 0.1, f_pm: 0.1
+    R_star: 1, f_p: 0.2, n_e: 1, f_l: 0.1, f_i: 0.01, f_c: 0.1, L: 1000,
+    f_g: 0.1, f_pm: 0.1, f_jm: 0.1, f_me: 0.1, f_ac: 0.1
 };
 
 // The values each input accepts, as [min, max].
 export const inputRanges = {
     R_star: [0, Infinity], f_p: [0, 1], n_e: [0, Infinity],
     f_l: [0, 1], f_i: [0, 1], f_c: [0, 1], L: [0, Infinity],
-    N: [0, Infinity], f_g: [0, 1], f_pm: [0, 1]
+    N: [0, Infinity], f_g: [0, 1], f_pm: [0, 1],
+    f_jm: [0, 1], f_me: [0, 1], f_ac: [0, 1]
 };
 
 // How far the arrows move each input: the `step` of its field in index.html.
 export const inputSteps = {
     R_star: 0.1, f_p: 0.01, n_e: 0.1, f_l: 0.01, f_i: 0.001, f_c: 0.01, L: 100,
-    N: 1, f_g: 0.01, f_pm: 0.01
+    N: 1, f_g: 0.01, f_pm: 0.01, f_jm: 0.01, f_me: 0.01, f_ac: 0.01
 };
 
 // The values Randomize picks from, as [min, max], both a whole number of steps.
@@ -27,7 +29,8 @@ export const inputSteps = {
 export const randomRanges = {
     R_star: [1, 10], f_p: [0.1, 1], n_e: [0.1, 5], f_l: [0.01, 1],
     f_i: [0.01, 1], f_c: [0.01, 1], L: [100, 10000],
-    N: [1, 100], f_g: [0.05, 0.2], f_pm: [0.05, 0.2]
+    N: [1, 100], f_g: [0.05, 0.2], f_pm: [0.05, 0.2],
+    f_jm: [0.1, 1], f_me: [0.1, 1], f_ac: [0.1, 1]
 };
 
 // The variables that count in a model, "drake" or "rare-earth".

@@ -65,18 +65,40 @@
                     <input type="checkbox" id="L_lock" title="Lock this value">
                 </div>
             </div>
-            <div class="equation-row rare-earth-factors" style="display: none;">
-                <span class="operator">×</span>
-                <div id="f_g_div" class="variable-group">
-                    <label for="f_g_input" title="Fraction of stars in the galactic habitable zone">f<sub>g</sub></label>
-                    <input type="number" id="f_g_input" value="0.1" step="0.01">
-                    <input type="checkbox" id="f_g_lock" title="Lock this value">
+            <div class="rare-earth-factors" style="display: none;">
+                <div class="equation-row">
+                    <span class="operator">×</span>
+                    <div id="f_g_div" class="variable-group">
+                        <label for="f_g_input" title="Fraction of stars in the galactic habitable zone">f<sub>g</sub></label>
+                        <input type="number" id="f_g_input" value="0.1" step="0.01">
+                        <input type="checkbox" id="f_g_lock" title="Lock this value">
+                    </div>
+                    <span class="operator">×</span>
+                    <div id="f_pm_div" class="variable-group">
+                        <label for="f_pm_input" title="Fraction of planets with the right planetary mass">f<sub>pm</sub></label>
+                        <input type="number" id="f_pm_input" value="0.1" step="0.01">
+                        <input type="checkbox" id="f_pm_lock" title="Lock this value">
+                    </div>
                 </div>
-                <span class="operator">×</span>
-                <div id="f_pm_div" class="variable-group">
-                    <label for="f_pm_input" title="Fraction of planets with the right planetary mass">f<sub>pm</sub></label>
-                    <input type="number" id="f_pm_input" value="0.1" step="0.01">
-                    <input type="checkbox" id="f_pm_lock" title="Lock this value">
+                <div class="equation-row">
+                    <span class="operator">×</span>
+                    <div id="f_jm_div" class="variable-group">
+                        <label for="f_jm_input" title="Fraction of solar systems with Jupiter-like gas giants to shield inner planets">f<sub>jm</sub></label>
+                        <input type="number" id="f_jm_input" value="0.1" step="0.01">
+                        <input type="checkbox" id="f_jm_lock" title="Lock this value">
+                    </div>
+                    <span class="operator">×</span>
+                    <div id="f_me_div" class="variable-group">
+                        <label for="f_me_input" title="Fraction of planets with a sufficiently low number of mass extinction events">f<sub>me</sub></label>
+                        <input type="number" id="f_me_input" value="0.1" step="0.01">
+                        <input type="checkbox" id="f_me_lock" title="Lock this value">
+                    </div>
+                    <span class="operator">×</span>
+                    <div id="f_ac_div" class="variable-group">
+                        <label for="f_ac_input" title="Fraction of planets with an atmosphere-cycling carbon cycle">f<sub>ac</sub></label>
+                        <input type="number" id="f_ac_input" value="0.1" step="0.01">
+                        <input type="checkbox" id="f_ac_lock" title="Lock this value">
+                    </div>
                 </div>
             </div>
             <div class="equation-row">
@@ -106,6 +128,9 @@
                 <option value="L">L (Length of Time Civilizations Communicate)</option>
                 <option value="f_g" disabled>f_g (Galactic Habitable Zone)</option>
                 <option value="f_pm" disabled>f_pm (Planetary Mass)</option>
+                <option value="f_jm" disabled>f_jm (Jupiter-like Gas Giants)</option>
+                <option value="f_me" disabled>f_me (Few Mass Extinctions)</option>
+                <option value="f_ac" disabled>f_ac (Carbon Cycle)</option>
             </select>
         </div>
         <button type="button" id="reset-button">Reset to Defaults</button>

@@ -19,11 +19,11 @@ import {
 } from "../web/js/equation.js";
 
 // Values whose products can be checked by hand:
-// 2 * 0.5 * 4 * 0.25 * 0.5 * 0.2 * 1000 = 100, and 100 * 0.1 * 0.5 = 5.
+// 2 * 0.5 * 4 * 0.25 * 0.5 * 0.2 * 1000 = 100, and 100 * 0.1 * 0.5 * 0.8 * 0.5 * 0.25 = 0.5.
 const factors = { R_star: 2, f_p: 0.5, n_e: 4, f_l: 0.25, f_i: 0.5, f_c: 0.2, L: 1000 };
 const examples = {
     "drake": { ...factors, N: 100 },
-    "rare-earth": { ...factors, f_g: 0.1, f_pm: 0.5, N: 5 }
+    "rare-earth": { ...factors, f_g: 0.1, f_pm: 0.5, f_jm: 0.8, f_me: 0.5, f_ac: 0.25, N: 0.5 }
 };
 
 function without(values, variable) {
@@ -38,6 +38,7 @@ function assertClose(actual, expected) {
 test("the Rare Earth model adds its factors to the Drake variables", () => {
     assert.deepEqual(getActiveVariables("drake"), drakeVariables);
     assert.deepEqual(getActiveVariables("rare-earth"), [...drakeVariables, ...rareEarthVariables]);
+    assert.deepEqual(rareEarthVariables, ["f_g", "f_pm", "f_jm", "f_me", "f_ac"]);
 });
 
 for (const [model, values] of Object.entries(examples)) {
@@ -73,11 +74,11 @@ for (const [model, values] of Object.entries(examples)) {
 
 test("the defaults give the N that the page starts with", () => {
     assertClose(solveEquation("drake", "N", defaults), 0.02);
-    assertClose(solveEquation("rare-earth", "N", defaults), 0.0002);
+    assertClose(solveEquation("rare-earth", "N", defaults), 0.0000002);
 });
 
 test("the Drake model ignores the Rare Earth factors", () => {
-    assertClose(solveEquation("drake", "N", { ...factors, f_g: 0, f_pm: 0 }), 100);
+    assertClose(solveEquation("drake", "N", { ...factors, f_g: 0, f_pm: 0, f_jm: 0, f_me: 0, f_ac: 0 }), 100);
 });
 
 test("every variable has an input range that includes its limits and nothing outside them", () => {
