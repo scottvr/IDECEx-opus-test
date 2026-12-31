@@ -30,7 +30,7 @@ export const randomRanges = {
     R_star: [1, 10], f_p: [0.1, 1], n_e: [0.1, 5], f_l: [0.01, 1],
     f_i: [0.01, 1], f_c: [0.01, 1], L: [100, 10000],
     N: [1, 100], f_g: [0.05, 0.2], f_pm: [0.05, 0.2],
-    f_jm: [0.05, 0.2], f_me: [0.05, 0.2], f_ac: [0.05, 0.2]
+    f_jm: [0.1, 1], f_me: [0.1, 1], f_ac: [0.1, 1]
 };
 
 // The variables that count in a model, "drake" or "rare-earth".
