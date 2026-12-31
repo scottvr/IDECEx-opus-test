@@ -1,0 +1,19 @@
+{
+  "task": "wq-58cb21a2",
+  "state": "claimed",
+  "heading": [
+    "Calculator"
+  ],
+  "text": "(results) Show solved values honestly. Solving for a fraction can give a result above 1, which is now shown as if it were fine: the page says plainly that no valid value of that variable gives the chosen N, and the message goes away once the result is valid again. A small result that is not zero is never shown as 0.0000. Tests cover an impossible fraction and a very small result. Needs: random",
+  "base": "5b478fe6e33d31894ffd81f90816d8ddca1dcf60",
+  "worker": "idecex-5",
+  "attempt": "at-f66f7bdb",
+  "branch": "workq/wq-58cb21a2/at-f66f7bdb",
+  "expires_at": "2026-12-31T15:12:50Z",
+  "deadline": "2026-12-31T18:12:50Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.3.0+4c08bf9",
+  "version_attempt": "at-f66f7bdb"
+}
