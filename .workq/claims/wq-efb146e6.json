@@ -1,0 +1,19 @@
+{
+  "task": "wq-efb146e6",
+  "state": "claimed",
+  "heading": [
+    "Rare Earth model"
+  ],
+  "text": "(factors) Add the three Rare Earth factors that the README lists and the page lacks: f_jm, f_me and f_ac. In that model each has an input, a label with a tooltip, a lock, a default, a random range and a place in the solve-for list, and counts in the result. They are hidden and have no effect in the Drake model. Tests solve for each of them. Needs: results",
+  "base": "896e30fddc3803e572fc6edaa93a86cfb5a586f2",
+  "worker": "idecex-7",
+  "attempt": "at-9b939e7d",
+  "branch": "workq/wq-efb146e6/at-9b939e7d",
+  "expires_at": "2026-12-31T15:19:26Z",
+  "deadline": "2026-12-31T18:19:26Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.3.0+4c08bf9",
+  "version_attempt": "at-9b939e7d"
+}
