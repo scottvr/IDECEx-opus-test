@@ -69,6 +69,11 @@ button:hover {
     background-color: #45a049;
 }
 
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 #reset-button {
     background-color: #f44336;
 }
