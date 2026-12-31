@@ -1,6 +1,6 @@
 {
   "task": "wq-feca6eb8",
-  "state": "claimed",
+  "state": "submitted",
   "heading": [
     "Foundation"
   ],
@@ -11,7 +11,7 @@
   "branch": "workq/wq-feca6eb8/at-7fb47a51",
   "expires_at": "2026-12-31T14:52:47Z",
   "deadline": "2026-12-31T17:52:47Z",
-  "pr": null,
+  "pr": 3,
   "reason": null,
   "target": "main",
   "worker_version": "0.3.0+4c08bf9",
