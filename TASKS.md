@@ -14,4 +14,27 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 - [ ] Preserve empty fields at the end of a record. A fixture with two of them reads and writes back unchanged.
 ```
 
+## Foundation
+
+- [ ] (base) Make the calculator on `main` work, by bringing in the `rare-earth` branch. Today `web/index.html` on `main` fails on load with "Cannot use import statement outside a module" and never calculates N. Merge `origin/rare-earth`, and where the two conflict in `web/js/calc.js`, keep the behavior of `rare-earth`. It has to be a real merge commit, so that `git merge-base --is-ancestor origin/rare-earth HEAD` succeeds on the result branch, and the `rare-earth` branch itself does not change. Leave the README and the workq files as they are on `main`. Served over local HTTP, the page loads without console errors, shows N = 0.0200 for the defaults, draws the four charts, and switches between the Drake and Rare Earth models.
+
+- [ ] (tests) Add automated tests and a short `AGENTS.md`. The equation solving, input ranges and random values can be imported without a browser, and the page uses that same code and behaves as before. `node --test` passes from the root of the repo with no packages to install and no build step. The tests solve for every variable in both models and cover division by zero. `AGENTS.md` says how to serve the page and run the tests, and that the project has no dependencies to install and no build step.
+  Needs: base
+
+## Calculator
+
+- [ ] (random) Randomize never produces a value that the page or browser complains about (issue #1). Every random value lies within the range that validation accepts and fits its field's `step`. A value that the app calculated, or that a user typed within the accepted range, gives no browser hint about the nearest valid value either, and the arrows still move each field by a sensible amount. Randomize also works when solving for a variable other than N, where it now throws a TypeError because N has no random range. Tests cover the random values for every variable, and randomizing while solving for something other than N.
+  Needs: tests
+
+- [ ] (results) Show solved values honestly. Solving for a fraction can give a result above 1, which is now shown as if it were fine: the page says plainly that no valid value of that variable gives the chosen N, and the message goes away once the result is valid again. A small result that is not zero is never shown as 0.0000. Tests cover an impossible fraction and a very small result.
+  Needs: random
+
+- [ ] (traces) Let people go on after five traces. At the limit, the page says to clear a trace to start a new one, but clearing only empties the trace, so a new one still cannot be started. After following what the page says at the limit, a user can start a new trace, the selector lists exactly the traces that exist, each with a distinct name, and the charts show the selected one. Tests cover reaching the limit and getting past it.
+  Needs: tests
+
+## Rare Earth model
+
+- [ ] (factors) Add the three Rare Earth factors that the README lists and the page lacks: f_jm, f_me and f_ac. In that model each has an input, a label with a tooltip, a lock, a default, a random range and a place in the solve-for list, and counts in the result. They are hidden and have no effect in the Drake model. Tests solve for each of them.
+  Needs: results
+
 <!-- end of tasks -->
