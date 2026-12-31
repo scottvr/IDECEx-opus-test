@@ -1,0 +1,19 @@
+{
+  "task": "wq-feca6eb8",
+  "state": "claimed",
+  "heading": [
+    "Foundation"
+  ],
+  "text": "(base) Make the calculator on `main` work, by bringing in the `rare-earth` branch. Today `web/index.html` on `main` fails on load with \"Cannot use import statement outside a module\" and never calculates N. Merge `origin/rare-earth`, and where the two conflict in `web/js/calc.js`, keep the behavior of `rare-earth`. It has to be a real merge commit, so that `git merge-base --is-ancestor origin/rare-earth HEAD` succeeds on the result branch, and the `rare-earth` branch itself does not change. Leave the README and the workq files as they are on `main`. Served over local HTTP, the page loads without console errors, shows N = 0.0200 for the defaults, draws the four charts, and switches between the Drake and Rare Earth models.",
+  "base": "e0ed283a8116631ac2e309bb7f28ed0f31216ef9",
+  "worker": "idecex-1",
+  "attempt": "at-7fb47a51",
+  "branch": "workq/wq-feca6eb8/at-7fb47a51",
+  "expires_at": "2026-12-31T14:52:47Z",
+  "deadline": "2026-12-31T17:52:47Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.3.0+4c08bf9",
+  "version_attempt": "at-7fb47a51"
+}
