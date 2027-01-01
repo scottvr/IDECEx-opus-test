@@ -3,16 +3,6 @@ Interactive Drake Equation Calculator/Explorer
 
 The most current dev branch can be played with in action at [killsignal.net/IDECEx](https://www.killsignal.net/IDECEx/web/)
 
-## Tests
-
-The tests use Node.js's built-in test runner. Install Node.js 20 or later; there are no other dependencies to install.
-
-From the root of the repository, run:
-
-```sh
-node --test
-```
-
 ______________
 … inspired by a conversation I was having with someone about recognizing an “alien” intelligence in which he brought up the Drake Equation and gave some value for N based on some common “WAG” (wild-ass guess) values for the other variables and showed me an online Drake Equation Calculator, then commenting: “what I’d like to do is be able to give it [the calculator] the number of civilizations (N), and see what probabilities you’d need to …”
 
@@ -242,3 +232,13 @@ $f_{jm} =$ The fraction of solar systems with Jupiter-like gas giants to shield 
 $f_{me} =$ The fraction of planets with a sufficiently low number of mass extinction events.
 
 $f_{ac} =$ The fraction of planets with an atmosphere-cycling carbon cycle.
+
+## Tests
+
+The tests are in the `test/` folder and use Node.js's built-in test runner. Install Node.js 20 or later; there are no other dependencies to install.
+
+From the root of the repository, run:
+
+```sh
+node --test
+```
