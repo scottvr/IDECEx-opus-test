@@ -55,11 +55,11 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
   - [ ] `README.md` has a short section "Run it locally" with the command and the address to open.
   - [ ] The command has been run and the address answered, and the pull request says so. The server has been stopped again.
 
-- [ ] (test-overview) Add `test/README.md` with one line for each test file.
+- [x] (test-overview) Add `test/README.md` with one line for each test file.
   Why: a new contributor cannot see which file tests what without opening them all.
   Not part of this: changing a test or the main `README.md`.
-  Done when:
-  - [ ] `test/README.md` names every test file in `test/` with one short sentence about what it covers.
-  - [ ] The tests have been run, and the pull request says with what result.
+  Done when: <!-- workq:wq-96245808 -->
+  - [x] `test/README.md` names every test file in `test/` with one short sentence about what it covers.
+  - [x] The tests have been run, and the pull request says with what result.
 
 <!-- end of tasks -->
