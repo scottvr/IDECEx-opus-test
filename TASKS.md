@@ -41,10 +41,10 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 
 ## Docs
 
-- [ ] (readme-tests) Say in `README.md` how to run the tests.
+- [x] (readme-tests) Say in `README.md` how to run the tests.
   Why: only `AGENTS.md` says it now, and people do not look there.
   Not part of this: changing the tests or the page.
-  Done when:
+  Done when: <!-- workq:wq-238b80a8 -->
   - [x] `README.md` has a short section "Tests" with the command, and says what has to be installed for it.
   - [x] The command has been run as written there, and the pull request says with what result.
 
