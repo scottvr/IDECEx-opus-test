@@ -60,6 +60,6 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
   Not part of this: changing a test or the main `README.md`.
   Done when:
   - [x] `test/README.md` names every test file in `test/` with one short sentence about what it covers.
-  - [ ] The tests have been run, and the pull request says with what result.
+  - [x] The tests have been run, and the pull request says with what result.
 
 <!-- end of tasks -->
