@@ -45,7 +45,7 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
   Why: only `AGENTS.md` says it now, and people do not look there.
   Not part of this: changing the tests or the page.
   Done when:
-  - [ ] `README.md` has a short section "Tests" with the command, and says what has to be installed for it.
-  - [ ] The command has been run as written there, and the pull request says with what result.
+  - [x] `README.md` has a short section "Tests" with the command, and says what has to be installed for it.
+  - [x] The command has been run as written there, and the pull request says with what result.
 
 <!-- end of tasks -->
