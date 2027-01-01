@@ -1,0 +1,19 @@
+{
+  "task": "wq-238b80a8",
+  "state": "claimed",
+  "heading": [
+    "Docs"
+  ],
+  "text": "(readme-tests) Say in `README.md` how to run the tests. Why: only `AGENTS.md` says it now, and people do not look there. Not part of this: changing the tests or the page. Done when: - [ ] `README.md` has a short section \"Tests\" with the command, and says what has to be installed for it. - [ ] The command has been run as written there, and the pull request says with what result.",
+  "base": "db180c5627e356f645aab68c346233a0334fcc53",
+  "worker": "scottvr-8513",
+  "attempt": "at-ebbf6b8a",
+  "branch": "workq/wq-238b80a8/at-ebbf6b8a",
+  "expires_at": "2027-01-01T05:08:27Z",
+  "deadline": "2027-01-01T08:08:27Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.4.0+063860b",
+  "version_attempt": "at-ebbf6b8a"
+}
