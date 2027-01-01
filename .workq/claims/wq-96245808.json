@@ -1,0 +1,19 @@
+{
+  "task": "wq-96245808",
+  "state": "claimed",
+  "heading": [
+    "Docs"
+  ],
+  "text": "(test-overview) Add `test/README.md` with one line for each test file. Why: a new contributor cannot see which file tests what without opening them all. Not part of this: changing a test or the main `README.md`. Done when: - [ ] `test/README.md` names every test file in `test/` with one short sentence about what it covers. - [ ] The tests have been run, and the pull request says with what result.",
+  "base": "3d114bb4a2a23300ea168e0d5cc0e511527b6f0d",
+  "worker": "scottvr-8513",
+  "attempt": "at-a5217698",
+  "branch": "workq/wq-96245808/at-a5217698",
+  "expires_at": "2027-01-01T06:22:47Z",
+  "deadline": "2027-01-01T09:22:47Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.4.0+e0edcc3",
+  "version_attempt": "at-a5217698"
+}
