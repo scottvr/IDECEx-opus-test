@@ -39,4 +39,13 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 - [x] (factors) Add the three Rare Earth factors that the README lists and the page lacks: f_jm, f_me and f_ac. In that model each has an input, a label with a tooltip, a lock, a default, a random range and a place in the solve-for list, and counts in the result. They are hidden and have no effect in the Drake model. Tests solve for each of them.
   Needs: results <!-- workq:wq-efb146e6 -->
 
+## Docs
+
+- [ ] (readme-tests) Say in `README.md` how to run the tests.
+  Why: only `AGENTS.md` says it now, and people do not look there.
+  Not part of this: changing the tests or the page.
+  Done when:
+  - [ ] `README.md` has a short section "Tests" with the command, and says what has to be installed for it.
+  - [ ] The command has been run as written there, and the pull request says with what result.
+
 <!-- end of tasks -->
