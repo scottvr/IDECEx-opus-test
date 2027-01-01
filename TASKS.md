@@ -48,11 +48,11 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
   - [ ] `README.md` has a short section "Tests" with the command, and says what has to be installed for it.
   - [ ] The command has been run as written there, and the pull request says with what result.
 
-- [ ] (readme-serve) Say in `README.md` how to look at the page on one's own computer.
+- [x] (readme-serve) Say in `README.md` how to look at the page on one's own computer.
   Why: opening `web/index.html` as a file does not work, and only `AGENTS.md` says what does.
   Not part of this: changing the page, and the section about tests, which another pull request adds.
-  Done when:
-  - [ ] `README.md` has a short section "Run it locally" with the command and the address to open.
-  - [ ] The command has been run and the address answered, and the pull request says so. The server has been stopped again.
+  Done when: <!-- workq:wq-cf2dd0d2 -->
+  - [x] `README.md` has a short section "Run it locally" with the command and the address to open.
+  - [x] The command has been run and the address answered, and the pull request says so. The server has been stopped again.
 
 <!-- end of tasks -->
