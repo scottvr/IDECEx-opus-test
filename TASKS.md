@@ -52,7 +52,7 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
   Why: opening `web/index.html` as a file does not work, and only `AGENTS.md` says what does.
   Not part of this: changing the page, and the section about tests, which another pull request adds.
   Done when:
-  - [ ] `README.md` has a short section "Run it locally" with the command and the address to open.
-  - [ ] The command has been run and the address answered, and the pull request says so. The server has been stopped again.
+  - [x] `README.md` has a short section "Run it locally" with the command and the address to open.
+  - [x] The command has been run and the address answered, and the pull request says so. The server has been stopped again.
 
 <!-- end of tasks -->
