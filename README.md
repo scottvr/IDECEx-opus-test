@@ -12,6 +12,7 @@ python3 -m http.server 8000 --directory web
 ```
 
 then open http://localhost:8000/ in a browser. The charts load from a CDN, so they need a network connection. Stop the server with Ctrl-C.
+
 ______________
 … inspired by a conversation I was having with someone about recognizing an “alien” intelligence in which he brought up the Drake Equation and gave some value for N based on some common “WAG” (wild-ass guess) values for the other variables and showed me an online Drake Equation Calculator, then commenting: “what I’d like to do is be able to give it [the calculator] the number of civilizations (N), and see what probabilities you’d need to …”
 
