@@ -1,0 +1,19 @@
+{
+  "task": "wq-cf2dd0d2",
+  "state": "claimed",
+  "heading": [
+    "Docs"
+  ],
+  "text": "(readme-serve) Say in `README.md` how to look at the page on one's own computer. Why: opening `web/index.html` as a file does not work, and only `AGENTS.md` says what does. Not part of this: changing the page, and the section about tests, which another pull request adds. Done when: - [ ] `README.md` has a short section \"Run it locally\" with the command and the address to open. - [ ] The command has been run and the address answered, and the pull request says so. The server has been stopped again.",
+  "base": "e61d8511cc05674227b26c54a95d59720452b69e",
+  "worker": "scottvr-8513",
+  "attempt": "at-e7cde450",
+  "branch": "workq/wq-cf2dd0d2/at-e7cde450",
+  "expires_at": "2027-01-01T05:55:58Z",
+  "deadline": "2027-01-01T08:55:58Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.4.0+8dd2470",
+  "version_attempt": "at-e7cde450"
+}
