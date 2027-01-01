@@ -1,6 +1,6 @@
 {
   "task": "wq-238b80a8",
-  "state": "claimed",
+  "state": "submitted",
   "heading": [
     "Docs"
   ],
@@ -11,7 +11,7 @@
   "branch": "workq/wq-238b80a8/at-ebbf6b8a",
   "expires_at": "2027-01-01T05:08:27Z",
   "deadline": "2027-01-01T08:08:27Z",
-  "pr": null,
+  "pr": 12,
   "reason": null,
   "target": "main",
   "worker_version": "0.4.0+063860b",
